@@ -1,0 +1,36 @@
+/* Keep the viewport as the sticky navigation's scroll container. */
+body:has(.policy) { overflow-x: clip; }
+.hero { background: var(--lf-navy); color: var(--lf-bg); padding: clamp(2.5rem,5vw,5rem) 0; }
+.hero nav { display: flex; gap: .85rem; font-size: .88rem; color: #c3d8cf; }
+.hero a { color: #80e2dd; }
+.hero h1 { font-size: clamp(2.45rem,7vw,6rem); letter-spacing: -.065em; line-height: 1.08; margin: 2rem 0; font-weight: 800; }
+.dates { display: flex; flex-wrap: wrap; gap: .65rem 2rem; font-size: .9rem; color: #c3d8cf; }
+.dates strong { color: white; margin-left: .45rem; }
+.layout { display: grid; grid-template-columns: minmax(16rem,28%) minmax(0,var(--page-reading-width)); gap: 7%; align-items: start; padding-block: clamp(2rem,5vw,5rem) 9rem; }
+.contents { position: sticky; top: 7rem; color: var(--lf-text-muted); }
+.contents strong, .contents summary { color: #075f63; font-weight: 800; letter-spacing: .12em; font-size: .8rem; text-transform: uppercase; }
+.contents details { display: none; }
+.contents ol { max-height: calc(100dvh - 16rem); overflow-y: auto; margin: 1rem 0 0; border-left: 1px solid var(--lf-border); }
+.contents a { display: flex; gap: .75rem; padding: .56rem .8rem; font-size: .88rem; line-height: 1.45; font-weight: 650; }
+.contents a:focus-visible { outline-offset: -3px; }
+.contents a:hover, .contents a:focus-visible { background: #dce9e2; color: var(--lf-ink); }
+.layout a:focus-visible { outline-color: #075f63; }
+.layout a span { font-size: .78rem; letter-spacing: .05em; color: #075f63; font-weight: 800; }
+.copy section { scroll-margin-top: .5rem; }
+.copy section + section { margin-top: 2.3rem; padding-top: 2.3rem; border-top: 1px solid var(--lf-border); }
+.copy h2 { font-size: clamp(1.55rem,2.45vw,2.25rem); font-weight: 800; line-height: 1.2; margin: 0 0 1.2rem; }
+.copy h2 a { display: flex; align-items: baseline; gap: 1rem; }
+.copy p { color: #364d45; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem; }
+.copy address { display: grid; justify-items: start; gap: .65rem; background: #dce9e2; padding: 1.5rem; font-style: normal; overflow-wrap: anywhere; }
+.copy address a, .copy section > a { color: #075f63; font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
+.policy a:hover { text-decoration: underline; }
+@media (max-width: 900px), (max-height: 450px) {
+  .layout { display: block; }
+  .contents { position: static; border-block: 1px solid var(--lf-border); margin-bottom: 2rem; }
+  .contents div { display: none; }
+  .contents details { display: block; padding-block: 1rem; }
+  .contents summary { cursor: pointer; }
+  .contents ol { max-height: 48dvh; }
+  .contents a { min-height: 44px; align-items: center; }
+  .copy p { font-size: 1rem; }
+}

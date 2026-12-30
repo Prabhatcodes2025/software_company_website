@@ -1,3 +1,4 @@
+import { ChatSettings } from "./ChatSettings";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, MessageCircle, Star } from "lucide-react";
@@ -13,6 +14,6 @@ export function EditorialFooter() {
       <div><h2>Core services</h2>{footerServiceSlugs.map(slug => services.find(service => service.slug === slug)!).map(service => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}<Link href="/services">All services <ArrowUpRight size={14} /></Link></div>
       <div className="footer-contact"><h2>Contact</h2><a href={`mailto:${company.email}`}><Mail />{company.email}</a><a href={`tel:${company.phone.replace(/\s/g, "")}`}><MessageCircle />{company.phone}</a><p><MapPin />{company.address}</p><a href={company.linkedin} target="_blank" rel="noreferrer"><Linkedin />LinkedIn <ArrowUpRight /></a><a href={company.instagram} target="_blank" rel="noreferrer"><Instagram />Instagram <ArrowUpRight /></a><a href={company.clutch} target="_blank" rel="noreferrer"><Star />5.0 on Clutch <ArrowUpRight /></a></div>
     </div>
-    <div className="shell footer-bottom"><span>© {new Date().getFullYear()} LetsFygure. All rights reserved.</span><div><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms</Link></div></div>
+    <div className="shell footer-bottom"><span>© {new Date().getFullYear()} LetsFygure. All rights reserved.</span><div><ChatSettings /><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms</Link></div></div>
   </footer>;
 }

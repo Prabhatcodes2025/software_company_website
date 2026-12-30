@@ -1,0 +1,16 @@
+.launch {
+  position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  z-index: 1100; background: #075f63; color: white; box-shadow: var(--lf-shadow-md);
+}
+.prompt {
+  margin: auto; width: min(28rem,92vw); padding: 1.5rem; background: var(--lf-surface);
+  color: var(--lf-text); font-size: 1rem; text-align: left; border-radius: var(--lf-radius-md);
+}
+.prompt::backdrop { background: #07151499; }
+.prompt h2:global(#chat-title) { color: var(--lf-text); font-size: 1.65rem; font-weight: 800; }
+.prompt p { margin-block: 1rem; line-height: 1.55; color: #364d45; }
+.prompt p a { text-decoration: underline; color: #075f63; }
+.prompt form { display: flex; flex-wrap: wrap; gap: .75rem; }
+.prompt button { padding: .75rem; flex: auto; background: var(--lf-navy); color: white; }
+@media(max-width: 600px) { .launch { width: 48px; height: 48px; right: 16px; } }

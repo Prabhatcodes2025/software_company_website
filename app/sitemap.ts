@@ -1,3 +1,4 @@
+import { updated } from "./privacy/policy";
 import type { MetadataRoute } from "next";
 import { insightArticles } from "@/lib/content";
 import { caseStudies, company, services } from "@/lib/site";
@@ -7,7 +8,7 @@ const routes = ["", "/services", "/industries", "/case-studies", "/about", "/ins
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${company.url}${route}`,
-    lastModified: new Date("2026-11-01"),
+    lastModified: new Date(route === "/privacy" ? updated : "2026-11-01"),
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : 0.8
   }));

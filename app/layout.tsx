@@ -1,4 +1,3 @@
-import Script from "next/script";
 import type { Metadata } from "next";
 import { EditorialHeader } from "@/components/EditorialHeader";
 import { EditorialFooter } from "@/components/EditorialFooter";
@@ -66,12 +65,6 @@ export default function RootLayout({
               "\\u003c"
             ),
           }}
-        />
-
-        <Script
-          id="tawk-to"
-          strategy="lazyOnload"
-          src="https://embed.tawk.to/6ae0b1611e2fa534748c915a/1k5ur9q5s"
         />
       </body>
     </html>

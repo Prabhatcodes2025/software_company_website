@@ -67,3 +67,13 @@
 }
 @media (max-width: 480px) { .quote-cta-row .button { width: 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .floating-controls .whatsapp-float, .floating-controls .back-to-top, .floating-tooltip { transition: none; } }
+
+/* Leave the policy and chat settings clear of fixed quick actions. */
+.editorial-footer .footer-bottom {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  color: #b9cdc6;
+  flex-wrap: wrap;
+}
+.editorial-footer .footer-bottom > div { flex-wrap: wrap; padding-right: 4.5rem; }
+.editorial-footer .footer-bottom a:hover,
+.editorial-footer .footer-bottom button:hover { text-decoration: underline; }

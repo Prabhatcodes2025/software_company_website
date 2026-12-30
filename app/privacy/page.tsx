@@ -1,5 +1,75 @@
-import type { Metadata } from "next";
-import { PageHero } from "@/components/PageHero";
+import Link from "next/link";
+import { company } from "@/lib/site";
 import { withSocial } from "@/lib/social-metadata";
-export const metadata:Metadata=withSocial({title:"Privacy Policy",description:"Privacy information for the LetsFygure Technology website.",alternates:{canonical:"/privacy"}});
-export default function PrivacyPage(){return <><PageHero eyebrow="Legal" title="Privacy Policy" text="A plain-language overview of how this website handles information." cta={false}/><article className="legal shell"><h2>Information you choose to share</h2><p>The contact and quote forms ask for your name, email, company, country, service interest and project requirements. The quote form also asks for a phone or WhatsApp number; budget and timeline on the contact page are optional. When the secure forms are configured, these details are stored in LetsFygure&apos;s Supabase database so the team can respond. Neither form reports success unless the database confirms the save. Initial enquiries do not accept file attachments.</p><h2>Service providers</h2><p>Supabase provides form data storage. Resend may process the same enquiry details to notify the LetsFygure team by email. If you choose the separate WhatsApp action after submitting, WhatsApp processes that message under its own terms. Browser credentials for Supabase and Resend are not exposed by the forms.</p><h2>Technical and security information</h2><p>Hosting infrastructure may process standard request information needed to deliver and protect the website, such as IP address, browser type and request time. A one-way representation of the IP address may be used temporarily for rate limiting. No analytics product is currently described or implied here.</p><h2>Retention and your choices</h2><p>Do not include passwords, payment card details, identity documents or confidential third-party material in an initial enquiry. Contact LetsFygure at the email address on the contact page to ask about access, correction or deletion. A final production retention schedule must be approved by LetsFygure before launch.</p><h2>External links</h2><p>Links to Clutch, Instagram, client websites and WhatsApp take you to third-party services whose privacy practices are governed by their own policies.</p><p><small>Last updated: 28 October 2026.</small></p></article></>}
+import { effective, sections, updated } from "./policy";
+import styles from "./privacy.module.css";
+
+const title = "Privacy Policy";
+const description = "Learn how LetsFygure collects, uses, protects and manages personal information across its website, project enquiries and digital services.";
+const url = company.url + "/privacy";
+
+export const metadata = {
+  ...withSocial({ title, description, alternates: { canonical: url } }),
+  robots: { index: true, follow: true }
+};
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebPage", name: title, url, description, dateModified: updated,
+      inLanguage: "en", breadcrumb: { "@id": url + "#breadcrumb" } },
+    { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: company.url + "/" },
+      { "@type": "ListItem", position: 2, name: title, item: url }
+    ] }
+  ]
+};
+
+function date(value: string) {
+  return <time dateTime={value}>{new Date(value).toLocaleDateString("en-GB", {
+    dateStyle: "long", timeZone: "UTC"
+  })}</time>;
+}
+
+function Contents() {
+  return <ol>{sections.map(({ id, title }, i) =>
+    <li key={id}><a href={"#" + id}><span aria-hidden>{String(i + 1).padStart(2, "0")}</span>{title}</a></li>
+  )}</ol>;
+}
+
+export default function PrivacyPage() {
+  return <article className={styles.policy}>
+    <header className={styles.hero}>
+      <div className="shell">
+        <nav aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">{title}</span></nav>
+        <h1>{title}</h1>
+        <div className={styles.dates}>
+          <span>Effective date <strong>{effective ? date(effective) : "Pending approval"}</strong></span>
+          <span>Last updated <strong>{date(updated)}</strong></span>
+        </div>
+      </div>
+    </header>
+    <div className={"shell " + styles.layout}>
+      <nav aria-label="Policy contents" className={styles.contents}>
+        <div><strong>On this page</strong><Contents /></div>
+        <details><summary>On this page</summary><Contents /></details>
+      </nav>
+      <div className={styles.copy}>
+        {sections.map(({ id, title, text }, i) =>
+          <section id={id} key={id} tabIndex={-1}>
+            <h2><a href={"#" + id}><span aria-hidden>{String(i + 1).padStart(2, "0")}</span>{title}</a></h2>
+            {text.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            {id === "cookies" && <a href="https://help.tawk.to/article/what-are-tawkto-cookies-and-what-do-they-do">View tawk.to’s cookie and storage details</a>}
+            {id === "contact" && <address>
+              <strong>{company.name}</strong>
+              <a href={"mailto:" + company.email}>{company.email}</a>
+              <a href={"tel:" + company.phone.replace(/\s/g, "")}>{company.phone}</a>
+              {company.address}
+            </address>}
+          </section>
+        )}
+      </div>
+    </div>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+  </article>;
+}

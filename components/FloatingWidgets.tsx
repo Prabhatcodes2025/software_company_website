@@ -11,6 +11,7 @@ type TawkApi = {
   onChatMaximized?: TawkCallback;
   onChatMinimized?: TawkCallback;
   onChatHidden?: TawkCallback;
+  maximize?: () => void;
   isChatMaximized?: () => boolean;
 };
 
@@ -36,7 +37,7 @@ export function FloatingWidgets() {
     const api = window.Tawk_API ?? (window.Tawk_API = {});
     const prior = { onLoad: api.onLoad, onChatMaximized: api.onChatMaximized, onChatMinimized: api.onChatMinimized, onChatHidden: api.onChatHidden };
     const callbacks = {
-      onLoad: () => { prior.onLoad?.(); setChatExpanded(api.isChatMaximized?.() === true); },
+      onLoad: () => { prior.onLoad?.(); api.maximize?.(); setChatExpanded(api.isChatMaximized?.() === true); },
       onChatMaximized: () => { prior.onChatMaximized?.(); setChatExpanded(true); },
       onChatMinimized: () => { prior.onChatMinimized?.(); setChatExpanded(false); },
       onChatHidden: () => { prior.onChatHidden?.(); setChatExpanded(false); },
